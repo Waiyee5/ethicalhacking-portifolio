@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hannah Wanja| Software Engineer & Pentester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #080c10;
+  --bg2:      #0d1117;
+  --surface:  #0d1117;
+  --surface2: #161b22;
+  --border:   #21262d;
+  --accent:   #00ff88;
+  --accent2:  #00b4d8;
+  --accent3:  #ff6b6b;
+  --gold:     #fbbf24;
+  --text:     #e6edf3;
+  --muted:    #8b949e;
+  --mono:     'JetBrains Mono', monospace;
+  --serif:    'Instrument Serif', serif;
+  --sans:     'Outfit', sans-serif;
+  --sw:       240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,136,0.01) 2px, rgba(0,255,136,0.01) 4px);
+  pointer-events: none; z-index: 9999;
+}
+
+/* ═══ LAYOUT ═══ */
+.dashboard { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sw);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; bottom: 0;
+  z-index: 200;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+  transition: transform 0.3s;
+}
+
+.sb-brand {
+  padding: 1.5rem 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sb-logo {
+  font-family: var(--mono);
+  font-size: 0.68rem; color: var(--accent);
+  letter-spacing: 0.12em; margin-bottom: 0.3rem;
+}
+
+.sb-name {
+  font-family: var(--serif);
+  font-size: 1.15rem; font-style: italic; color: var(--text);
+}
+
+.sb-role {
+  font-family: var(--mono);
+  font-size: 0.58rem; color: var(--muted);
+  letter-spacing: 0.07em; margin-top: 0.2rem;
+}
+
+.sb-nav { padding: 1.1rem 0; flex: 1; }
+
+.nav-grp-lbl {
+  font-family: var(--mono);
+  font-size: 0.52rem; color: var(--muted);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.4rem 1.5rem; margin-bottom: 0.2rem;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.62rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.16s;
+  text-decoration: none;
+  color: var(--muted);
+  border-left: 2px solid transparent;
+  position: relative;
+}
+
+.nav-item:hover { background: rgba(0,255,136,0.04); color: var(--text); }
+
+.nav-item.active {
+  background: rgba(0,255,136,0.06);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.nav-ico { font-size: 0.9rem; width: 16px; text-align: center; flex-shrink: 0; }
+
+.nav-lbl { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; }
+
+.nav-bdg {
+  margin-left: auto;
+  font-family: var(--mono); font-size: 0.52rem;
+  padding: 0.08rem 0.42rem; border-radius: 50px;
+  background: rgba(0,255,136,0.1); color: var(--accent);
+  border: 1px solid rgba(0,255,136,0.2);
+}
+
+.sb-foot {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.status-row { display: flex; align-items: center; gap: 0.5rem; }
+
+.sdot {
+  width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+  animation: pulse 2s infinite; flex-shrink: 0;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.stxt { font-family: var(--mono); font-size: 0.58rem; color: var(--accent); letter-spacing: 0.08em; }
+
+/* ─── TOPBAR (mobile) ─── */
+.topbar {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 52px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  z-index: 300;
+  align-items: center;
+  padding: 0 1rem; gap: 0.9rem;
+}
+
+.tb-brand { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); flex: 1; }
+
+.menu-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--text); padding: 0.38rem 0.65rem;
+  border-radius: 5px; cursor: pointer; font-size: 0.95rem;
+}
+
+/* ─── MAIN ─── */
+.main { margin-left: var(--sw); flex: 1; min-width: 0; }
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 2.8rem 3rem 5rem;
+  animation: fadeIn 0.28s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+
+.breadcrumb {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--muted); letter-spacing: 0.1em;
+  margin-bottom: 2.2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+.breadcrumb span { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--accent); letter-spacing: 0.25em;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; line-height: 1.1;
+  margin-bottom: 2.5rem;
+}
+
+.page-title em { font-style: italic; color: var(--accent); }
+
+/* ═══ HOME ═══ */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem; align-items: center;
+  min-height: 75vh;
+}
+
+.greeting {
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--accent2); letter-spacing: 0.14em;
+  margin-bottom: 1rem;
+  animation: rise 0.6s 0.1s both;
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400; line-height: 0.95;
+  margin-bottom: 1.2rem;
+  animation: rise 0.6s 0.2s both;
+}
+
+.hero-name .hl { font-style: italic; color: var(--accent); }
+
+.bstmt {
+  font-size: 0.98rem; color: var(--muted);
+  line-height: 1.85; max-width: 460px;
+  margin-bottom: 2rem;
+  border-left: 2px solid var(--accent);
+  padding-left: 1.1rem;
+  animation: rise 0.6s 0.3s both;
+}
+
+.bstmt strong { color: var(--text); font-weight: 600; }
+
+.hero-btns {
+  display: flex; gap: 0.85rem; flex-wrap: wrap;
+  animation: rise 0.6s 0.4s both;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.62rem 1.4rem;
+  border-radius: 4px; font-family: var(--mono);
+  font-size: 0.7rem; letter-spacing: 0.07em;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.22s;
+}
+
+.btn-primary { background: var(--accent); color: #000; font-weight: 700; }
+.btn-primary:hover { background: #00ffaa; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,255,136,0.28); }
+
+.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn-outline:hover { background: rgba(0,255,136,0.06); transform: translateY(-2px); }
+
+.home-chips {
+  display: flex; gap: 0.45rem; flex-wrap: wrap;
+  margin-top: 1.75rem;
+  animation: rise 0.6s 0.5s both;
+}
+
+.chip {
+  font-family: var(--mono); font-size: 0.6rem;
+  padding: 0.25rem 0.75rem; border-radius: 3px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); letter-spacing: 0.06em;
+}
+
+/* Photo */
+.photo-wrap { display: flex; justify-content: center; animation: rise 0.6s 0.25s both; }
+.photo-cont { position: relative; width: 268px; }
+
+.photo-ring {
+  position: absolute; inset: -13px; border-radius: 50%;
+  border: 1px solid rgba(0,255,136,0.22);
+  animation: spin 18s linear infinite;
+}
+
+.photo-ring::before {
+  content: '';
+  position: absolute; top: -3px; left: 50%;
+  width: 6px; height: 6px; background: var(--accent);
+  border-radius: 50%; box-shadow: 0 0 12px var(--accent);
+  transform: translateX(-50%);
+}
+
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.photo-frame {
+  width: 268px; height: 268px; border-radius: 50%;
+  border: 2px solid var(--border); overflow: hidden;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.photo-frame img { width:100%; height:100%; object-fit:cover; }
+
+.photo-ph {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.6rem;
+  color: var(--muted); text-align: center; padding: 1.5rem;
+}
+
+.photo-ph svg { opacity: 0.18; }
+
+.photo-ph p { font-family: var(--mono); font-size: 0.53rem; letter-spacing: 0.1em; line-height: 2; }
+
+.float-badge {
+  position: absolute; bottom: -0.8rem; right: -1.8rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 4px;
+  padding: 0.5rem 0.85rem;
+  display: flex; align-items: center; gap: 0.45rem;
+}
+
+.fb-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+.fb-txt { font-family: var(--mono); font-size: 0.56rem; color: var(--accent); letter-spacing: 0.1em; }
+
+/* Stats */
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.5rem; }
+
+.scard {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1.1rem; text-align: center;
+  transition: border-color 0.2s;
+}
+
+.scard:hover { border-color: rgba(0,255,136,0.3); }
+
+.snum { font-family: var(--mono); font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.slbl { font-family: var(--mono); font-size: 0.57rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.3rem; }
+
+@keyframes rise {
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══ RESUME ═══ */
+.resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+.col-hdr {
+  font-family: var(--mono); font-size: 0.6rem;
+  color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 1.4rem; padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tl { list-style: none; }
+
+.tl-item { position: relative; padding-left: 1.3rem; padding-bottom: 1.65rem; }
+
+.tl-item::before {
+  content: ''; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 7px rgba(0,255,136,0.5);
+}
+
+.tl-item::after {
+  content: ''; position: absolute; left: 2.5px; top: 16px;
+  bottom: 0; width: 1px;
+  background: linear-gradient(var(--border), transparent);
+}
+
+.tl-item:last-child::after { display: none; }
+
+.tl-date { font-family: var(--mono); font-size: 0.58rem; color: var(--accent2); letter-spacing: 0.1em; margin-bottom: 0.12rem; }
+.tl-role { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.1rem; }
+.tl-place { font-size: 0.78rem; color: var(--accent); font-style: italic; margin-bottom: 0.38rem; opacity: 0.85; }
+.tl-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.72; }
+
+.cert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.cert-item {
+  display: flex; align-items: center; gap: 0.85rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.8rem 0.95rem; transition: all 0.2s;
+}
+
+.cert-item:hover { border-color: rgba(0,255,136,0.35); transform: translateX(3px); }
+
+.cem { font-size: 1.25rem; flex-shrink: 0; }
+.cinf { flex: 1; }
+.cnm { font-weight: 600; font-size: 0.82rem; margin-bottom: 0.08rem; }
+.corg { font-size: 0.7rem; color: var(--muted); }
+
+.cyr {
+  font-family: var(--mono); font-size: 0.57rem; color: var(--accent);
+  background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.18);
+  padding: 0.1rem 0.42rem; border-radius: 3px; white-space: nowrap;
+}
+
+.skill-blk { margin-top: 1.75rem; }
+
+.sg-ttl {
+  font-family: var(--mono); font-size: 0.57rem; color: var(--muted);
+  letter-spacing: 0.17em; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-bottom: 1.15rem; }
+
+.tag {
+  font-family: var(--mono); font-size: 0.62rem; padding: 0.22rem 0.65rem;
+  border-radius: 3px; background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); transition: all 0.17s; cursor: default;
+}
+
+.tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,255,136,0.05); }
+.tag.lit { border-color: rgba(0,255,136,0.38); color: var(--accent); background: rgba(0,255,136,0.06); }
+
+/* ═══ PROJECTS ═══ */
+.projs-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+
+.pcard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; transition: all 0.28s; position: relative;
+}
+
+.pcard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--accent2));
+  opacity: 0; transition: opacity 0.28s;
+}
+
+.pcard:hover { border-color: rgba(0,255,136,0.3); transform: translateY(-4px); box-shadow: 0 18px 38px rgba(0,0,0,0.4); }
+.pcard:hover::before { opacity: 1; }
+
+.pcard.wide { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; }
+
+.pvis {
+  background: linear-gradient(135deg, #080c10, #0d1520);
+  padding: 1.65rem; border-right: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.65rem; line-height: 2;
+}
+
+.tv .g { color: var(--accent); }
+.tv .b { color: var(--accent2); }
+.tv .r { color: var(--accent3); }
+.tv .m { color: var(--muted); }
+.tv .y { color: var(--gold); }
+
+.pt { padding: 1.3rem 1.3rem 0; display: flex; justify-content: space-between; align-items: flex-start; }
+
+.pico {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; background: rgba(0,255,136,0.07);
+  border: 1px solid rgba(0,255,136,0.16);
+}
+
+.plnks { display: flex; gap: 0.4rem; }
+
+.plnk {
+  width: 28px; height: 28px; border-radius: 4px;
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; color: var(--muted); font-size: 0.78rem;
+  transition: all 0.2s;
+}
+
+.plnk:hover { color: var(--accent); border-color: var(--accent); }
+
+.pb { padding: 0.95rem 1.3rem 1.3rem; }
+
+.ptitle { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.4rem; }
+.pdesc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+.pstack { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+
+.stk {
+  font-family: var(--mono); font-size: 0.58rem;
+  padding: 0.14rem 0.48rem; border-radius: 3px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--accent2);
+}
+
+/* ═══ LABS ═══ */
+.lab-intro { font-size: 0.88rem; color: var(--muted); max-width: 600px; margin-bottom: 1.75rem; line-height: 1.82; }
+
+.lab-card {
+  border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden; margin-bottom: 1rem;
+  background: var(--surface); transition: border-color 0.2s;
+}
+
+.lab-card:hover { border-color: rgba(0,180,216,0.3); }
+
+.lab-hdr {
+  padding: 1.2rem 1.3rem; display: flex; align-items: center; gap: 0.85rem;
+  cursor: pointer; user-select: none;
+}
+
+.diff {
+  font-family: var(--mono); font-size: 0.56rem;
+  padding: 0.18rem 0.58rem; border-radius: 50px;
+  letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+
+.easy { background:rgba(0,255,136,0.1); color:var(--accent); border:1px solid rgba(0,255,136,0.28); }
+.med  { background:rgba(251,191,36,0.1); color:var(--gold);  border:1px solid rgba(251,191,36,0.28); }
+.hard { background:rgba(255,107,107,0.1); color:var(--accent3); border:1px solid rgba(255,107,107,0.28); }
+
+.ltitle { font-weight: 600; font-size: 0.95rem; flex: 1; }
+.lcat { font-family: var(--mono); font-size: 0.58rem; color: var(--muted); letter-spacing: 0.08em; }
+.lchev { color: var(--muted); font-size: 1rem; transition: transform 0.28s, color 0.2s; line-height: 1; }
+
+.lab-card.open .lchev { transform: rotate(45deg); color: var(--accent); }
+
+.lab-body { display: none; padding: 0 1.3rem 1.5rem; border-top: 1px solid var(--border); }
+.lab-card.open .lab-body { display: block; }
+
+.lsec { font-family: var(--mono); font-size: 0.57rem; color: var(--accent2); letter-spacing: 0.2em; text-transform: uppercase; margin: 1.35rem 0 0.6rem; }
+
+.prob-box {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent2); border-radius: 4px;
+  padding: 0.85rem 1.1rem; font-size: 0.83rem; color: var(--muted); line-height: 1.8;
+}
+
+.steps { list-style: none; counter-reset: s; }
+
+.steps li {
+  counter-increment: s;
+  display: flex; gap: 0.8rem; margin-bottom: 0.6rem;
+  font-size: 0.82rem; color: var(--muted); align-items: flex-start;
+}
+
+.steps li::before {
+  content: counter(s, decimal-leading-zero);
+  font-family: var(--mono); font-size: 0.58rem; color: var(--accent);
+  background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.2);
+  padding: 0.07rem 0.36rem; border-radius: 3px;
+  flex-shrink: 0; margin-top: 0.14rem;
+}
+
+.tools-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+
+.tool {
+  font-family: var(--mono); font-size: 0.63rem;
+  padding: 0.22rem 0.65rem; border-radius: 50px;
+  background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.22);
+  color: var(--accent2);
+}
+
+.term { background: #050810; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-top: 0.4rem; }
+
+.term-bar {
+  background: #0d1117; border-bottom: 1px solid var(--border);
+  padding: 0.48rem 0.72rem; display: flex; align-items: center; gap: 0.36rem;
+}
+
+.td { width: 8px; height: 8px; border-radius: 50%; }
+
+.term-body {
+  padding: 0.85rem 1.05rem;
+  font-family: var(--mono); font-size: 0.67rem; color: #4a5568; line-height: 1.95;
+}
+
+.term-body .g { color: var(--accent); }
+.term-body .b { color: var(--accent2); }
+.term-body .r { color: var(--accent3); }
+.term-body .y { color: var(--gold); }
+.term-body .w { color: var(--text); }
+
+.lessons { list-style: none; }
+
+.lessons li {
+  display: flex; gap: 0.68rem; margin-bottom: 0.52rem;
+  font-size: 0.82rem; color: var(--muted); align-items: flex-start;
+}
+
+.lessons li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 0.08rem; }
+
+/* ═══ CONTACT ═══ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2rem; align-items: start; }
+
+.cblurb { font-size: 0.9rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.8rem; }
+.cblurb strong { color: var(--text); }
+
+.clinks { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.clink {
+  display: flex; align-items: center; gap: 0.85rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.85rem 1.05rem;
+  text-decoration: none; color: var(--text); transition: all 0.2s;
+}
+
+.clink:hover { border-color: rgba(0,255,136,0.35); transform: translateX(4px); background: rgba(0,255,136,0.02); }
+
+.cico { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+.ic-gh { background: rgba(255,255,255,0.05); }
+.ic-li { background: rgba(0,119,181,0.14); }
+.ic-em { background: rgba(0,255,136,0.07); }
+.ic-ph { background: rgba(251,191,36,0.07); }
+
+.clbl { font-family: var(--mono); font-size: 0.56rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.1rem; }
+.cval { font-size: 0.84rem; font-weight: 500; }
+.carr { margin-left: auto; color: var(--muted); transition: all 0.2s; }
+.clink:hover .carr { color: var(--accent); transform: translateX(4px); }
+
+.cform { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.65rem; }
+
+.cform h3 { font-family: var(--serif); font-size: 1.35rem; font-style: italic; margin-bottom: 1.25rem; }
+
+.fg { margin-bottom: 0.95rem; }
+
+.fg label { display: block; font-family: var(--mono); font-size: 0.57rem; color: var(--muted); letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 0.32rem; }
+
+.fg input, .fg textarea {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.65rem 0.88rem;
+  color: var(--text); font-family: var(--sans); font-size: 0.85rem;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s; resize: none;
+}
+
+.fg input:focus, .fg textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,255,136,0.07); }
+.fg textarea { height: 100px; }
+
+/* ─── FOOTER ─── */
+.pfoot { margin-top: 4rem; padding-top: 1.75rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.07em; text-align: center; }
+.pfoot span { color: var(--accent); }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── OVERLAY ─── */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 199; }
+.overlay.on { display: block; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  :root{ --sw:0px; }
+  .sidebar{ transform:translateX(-240px); width:240px; }
+  .sidebar.open{ transform:translateX(0); }
+  .main{ margin-left:0; }
+  .topbar{ display:flex; }
+  .page{ padding:4.5rem 1.4rem 4rem; }
+  .home-grid{ grid-template-columns:1fr; }
+  .photo-wrap{ order:-1; }
+  .resume-grid, .contact-grid{ grid-template-columns:1fr; }
+  .projs-grid{ grid-template-columns:1fr; }
+  .pcard.wide{ grid-template-columns:1fr; }
+  .pvis{ display:none; }
+  .stats-row{ grid-template-columns:repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">// portfolio.v2</div>
+    <div class="sb-name">Hannah Wanja</div>
+    <div class="sb-role">software eng · pentester-in-training</div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-grp-lbl">Navigation</div>
+
+    <a class="nav-item active" data-page="home" onclick="goTo(this)">
+      <span class="nav-ico">⌂</span>
+      <span class="nav-lbl">Home</span>
+    </a>
+
+    <a class="nav-item" data-page="resume" onclick="goTo(this)">
+      <span class="nav-ico">◈</span>
+      <span class="nav-lbl">Resume</span>
+    </a>
+
+    <a class="nav-item" data-page="projects" onclick="goTo(this)">
+      <span class="nav-ico">⎈</span>
+      <span class="nav-lbl">Projects</span>
+      <span class="nav-bdg">3</span>
+    </a>
+
+    <a class="nav-item" data-page="labs" onclick="goTo(this)">
+      <span class="nav-ico">⚑</span>
+      <span class="nav-lbl">Lab Challenges</span>
+      <span class="nav-bdg">3</span>
+    </a>
+
+    <a class="nav-item" data-page="contact" onclick="goTo(this)">
+      <span class="nav-ico">✉</span>
+      <span class="nav-lbl">Contact</span>
+    </a>
+
+    <div class="nav-grp-lbl" style="margin-top:1.1rem">Profiles</div>
+
+    <a class="nav-item" href="https://github.com/Waiyee5" target="_blank">
+      <span class="nav-ico">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </span>
+      <span class="nav-lbl">GitHub</span>
+      <span style="margin-left:auto;font-size:0.55rem;color:var(--muted)">↗</span>
+    </a>
+
+    <a class="nav-item" href="https://tryhackme.com" target="_blank">
+      <span class="nav-ico">🎯</span>
+      <span class="nav-lbl">TryHackMe</span>
+      <span style="margin-left:auto;font-size:0.55rem;color:var(--muted)">↗</span>
+    </a>
+  </nav>
+
+  <div class="sb-foot">
+    <div class="status-row">
+      <div class="sdot"></div>
+      <div class="stxt">AVAILABLE FOR HIRE</div>
+    </div>
+  </div>
+</aside>
+
+<div class="overlay" id="overlay" onclick="closeSb()"></div>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleSb()">☰</button>
+  <div class="tb-brand">hannah@portfolio:~$</div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div style="max-width:1060px;margin:0 auto">
+      <div class="breadcrumb"><span>hannah@portfolio</span> ~$ ./home.sh</div>
+      <div class="home-grid">
+        <div>
+          <p class="greeting">// hello world — welcome to my space</p>
+          <h1 class="hero-name">Hannah<br><span class="hl">Wanja</span></h1>
+          <p class="bstmt">
+            I am a <strong>Software Engineer</strong> and aspiring <strong>Penetration Tester</strong> from Kirinyaga University — building secure applications by day and hunting flags in CTF challenges by night. I bridge the gap between development and offensive security, believing the best defenders think like attackers.
+          </p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="goTo(document.querySelector('[data-page=projects]'))">View Projects →</button>
+            <button class="btn btn-outline" onclick="goTo(document.querySelector('[data-page=contact]'))">Contact Me</button>
+          </div>
+          <div class="home-chips">
+            <span class="chip">🎓 Kirinyaga University</span>
+            <span class="chip">🔐 CTF Player</span>
+            <span class="chip">🛡️ Pentesting</span>
+            <span class="chip">💻 Software Eng</span>
+            <span class="chip">📍 Kenya</span>
+          </div>
+        </div>
+        <div class="photo-wrap">
+          <div class="photo-cont">
+            <div class="photo-ring"></div>
+            <div class="photo-frame">
+               <img src="WhatsApp Image 2026-03-21 at 3.04.43 PM - Copy.jpeg" alt="Hannah Wanja"> 
+             
+            </div>
+            <div class="float-badge">
+              <div class="fb-dot"></div>
+              <div class="fb-txt">OPEN TO OPPORTUNITIES</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="scard"><div class="snum">3+</div><div class="slbl">Projects</div></div>
+        <div class="scard"><div class="snum">3</div><div class="slbl">CTF Solves</div></div>
+        <div class="scard"><div class="snum">2</div><div class="slbl">Certifications</div></div>
+      </div>
+      <div class="pfoot"><p>Hannah Wanja · <span>Kirinyaga University</span> · Kenya · 2025</p></div>
+    </div>
+  </div>
+
+  <!-- RESUME -->
+  <div class="page" id="page-resume">
+    <div style="max-width:1060px;margin:0 auto">
+      <div class="breadcrumb"><span>hannah@portfolio</span> ~$ cat resume.md</div>
+      <p class="eyebrow">01 — background</p>
+      <h2 class="page-title">My <em>Resume</em></h2>
+      <div class="resume-grid">
+        <div>
+          <div class="col-hdr">🎓 Academic Background</div>
+          <ul class="tl">
+            <li class="tl-item reveal">
+              <div class="tl-date">2024— 2026</div>
+              <div class="tl-role">BSc. Software Engineering</div>
+              <div class="tl-place">Kirinyaga University, Kenya</div>
+              <div class="tl-desc">Specialising in software development and information security. Relevant units: Network Security, Database Management, Web Development, OS. Active member of the University Tech Club.</div>
+            </li>
+            <li class="tl-item reveal">
+              <div class="tl-date">2026 (Ongoing)</div>
+              <div class="tl-role">Ethical hacking Training Programme</div>
+              <div class="tl-place">cisco/Online</div>
+              <div class="tl-desc">Intensive training in ethical hacking, penetration testing, and incident response. Completing labs on TryHackMe and PicoCTF weekly.</div>
+            </li>
+            <li class="tl-item reveal">
+              <div class="tl-date">2019 — 2023</div>
+              <div class="tl-role">Kenya Certificate of Secondary Education</div>
+              <div class="tl-place">Wanjohi Girls High School</div>
+              <div class="tl-desc">Mathematics, Physics, Computer Studies, Biology.</div>
+            </li>
+          </ul>
+          <div class="col-hdr" style="margin-top:1.75rem">💼 Work Experience</div>
+          <ul class="tl">
+          
+            <li class="tl-item reveal">
+              <div class="tl-date">Present</div>
+              <div class="tl-role">Freelance Web Developer</div>
+              <div class="tl-place">Self-Employed, Kirinyaga</div>
+              <div class="tl-desc">Build websites for SMEs with HTTPS, input validation, and secure auth as defaults.</div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-hdr">🏆 Certifications</div>
+          <div class="cert-list">
+            <div class="cert-item reveal"><div class="cem">🌐</div><div class="cinf"><div class="cnm">Networking Essentieals</div><div class="corg">Cisco Networking Academy</div></div><div class="cyr">2025</div></div>
+            <div class="cert-item reveal"><div class="cem">🎯</div><div class="cinf"><div class="cnm">TryHackMe Pre-Security Path</div><div class="corg">TryHackMe Platform</div></div><div class="cyr">2025</div></div>
+          </div>
+          <div class="col-hdr" style="margin-top:1.75rem">⚡ Skills</div>
+          <div class="skill-blk">
+            <div class="sg-ttl">Security Tools</div>
+            <div class="tags"><span class="tag lit">Burp Suite</span><span class="tag lit">Nmap</span><span class="tag lit">Wireshark</span><span class="tag">Metasploit</span><span class="tag">Gobuster</span><span class="tag">Nikto</span></div>
+            <div class="sg-ttl">Programming</div>
+            <div class="tags"><span class="tag lit">Python</span><span class="tag lit">JavaScript</span><span class="tag">Bash</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div>
+            <div class="sg-ttl">Platforms & OS</div>
+            <div class="tags"><span class="tag lit">Kali Linux</span><span class="tag">Ubuntu</span><span class="tag">Windows</span><span class="tag">TryHackMe</span></div>
+            <div class="sg-ttl">Security Domains</div>
+            <div class="tags"><span class="tag lit">Web App Security</span><span class="tag lit">CTF Competitions</span><span class="tag">OSINT</span><span class="tag">Network Recon</span><span class="tag">Privilege Escalation</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pfoot"><p>Hannah Wanja · <span>Kirinyaga University</span> · 2026</p></div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="page" id="page-projects">
+    <div style="max-width:1060px;margin:0 auto">
+      <div class="breadcrumb"><span>hannah@portfolio</span> ~$ ls projects/</div>
+      <p class="eyebrow">02 — what I've built</p>
+      <h2 class="page-title">Featured <em>Projects</em></h2>
+      <div class="projs-grid">
+        <div class="pcard wide reveal">
+          <div class="pvis">
+            <div class="tv">
+              <div><span class="g">hannah@kali</span>:<span class="b">~/scanner</span>$ python scan.py</div>
+              <div><span class="m">Target: 192.168.1.0/24  Initialising...</span></div>
+              <div><span class="g">[+]</span> 192.168.1.1  — router</div>
+              <div><span class="g">[+]</span> 192.168.1.105 — web server</div>
+              <div><span class="y">[!]</span> Apache 2.4.49 — CVE-2021-41773</div>
+              <div><span class="y">[!]</span> MySQL port 3306 exposed to WAN</div>
+              <div><span class="r">[!]</span> XSS on /search?q= parameter</div>
+              <div><span class="g">[✓]</span> Report → report_2024.html</div>
+            </div>
+          </div>
+          <div>
+            <div class="pt"><div class="pico">🔍</div><div class="plnks"><a href="#" class="plnk">⎈</a><a href="#" class="plnk">↗</a></div></div>
+            <div class="pb">
+              <div class="ptitle">Automated Web Vulnerability Scanner</div>
+              <p class="pdesc">Python CLI tool that automates recon and vulnerability discovery — port scanning, service fingerprinting, CVE checks, XSS/SQLi tests, and HTML report generation. Built as a university project, extended for CTF prep.</p>
+              <div class="pstack"><span class="stk">Python</span><span class="stk">Requests</span><span class="stk">BeautifulSoup</span><span class="stk">Nmap API</span><span class="stk">Jinja2</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pt"><div class="pico">🌐</div><div class="plnks"><a href="#" class="plnk">⎈</a></div></div>
+          <div class="pb">
+            <div class="ptitle">Secure Student Portal</div>
+            <p class="pdesc">Full-stack portal for Kirinyaga University IT Club. Implements bcrypt hashing, JWT sessions, RBAC, CSRF protection, and SQLi prevention — a real-world demonstration of secure coding practices.</p>
+            <div class="pstack"><span class="stk">React</span><span class="stk">Node.js</span><span class="stk">MySQL</span><span class="stk">JWT</span><span class="stk">bcrypt</span></div>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pt"><div class="pico">🧠</div><div class="plnks"><a href="#" class="plnk">⎈</a></div></div>
+          <div class="pb">
+            <div class="ptitle">CTF Writeup Blog</div>
+            <p class="pdesc">Static blog (Jekyll + GitHub Pages) documenting CTF writeups, pentesting notes, and tool walkthroughs. Updated weekly — a personal knowledge base and community learning resource.</p>
+            <div class="pstack"><span class="stk">Jekyll</span><span class="stk">Markdown</span><span class="stk">GitHub Pages</span><span class="stk">Liquid</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pfoot"><p>Hannah Wanja· <span>Kirinyaga University</span> · 2026</p></div>
+    </div>
+  </div>
+
+  <!-- LABS -->
+  <div class="page" id="page-labs">
+    <div style="max-width:1060px;margin:0 auto">
+      <div class="breadcrumb"><span>hannah@portfolio</span> ~$ cat labs/writeups.md</div>
+      <p class="eyebrow">03 — ctf & lab writeups</p>
+      <h2 class="page-title">Lab <em>Challenges</em></h2>
+      <p class="lab-intro">Writeups of cybersecurity challenges completed on TryHackMe and PicoCTF. Each challenge sharpened a different skill — from web exploitation to network forensics. Click any card to expand the full writeup.</p>
+
+      <div class="lab-card open reveal">
+        <div class="lab-hdr" onclick="toggleLab(this.parentElement)">
+          <span class="diff easy">Easy</span>
+          <div class="ltitle">Pickle Rick — TryHackMe</div>
+          <span class="lcat">Web · Command Injection</span>
+          <span class="lchev">+</span>
+        </div>
+        <div class="lab-body">
+          <div class="lsec">📋 Problem Statement</div>
+          <div class="prob-box">Rick has turned himself into a pickle. Exploit a vulnerable web app to retrieve 3 secret ingredients hidden on the server. Tests basic web enumeration and command injection skills.</div>
+          <div class="lsec">🧭 Approach</div>
+          <ol class="steps">
+            <li>Inspected page source — found username in HTML comment: <code>R1ckRul3s</code>.</li>
+            <li>Ran Gobuster — found <code>/robots.txt</code> containing the plaintext password.</li>
+            <li>Logged in, discovered a command panel. Ran <code>ls</code> — found <code>Sup3rS3cretPickl3Ingred.txt</code>.</li>
+            <li><code>cat</code> was blocked — used <code>less</code> instead and read the first ingredient.</li>
+            <li>Ran <code>sudo -l</code>: user had passwordless ALL sudo. Used <code>sudo bash</code> → root shell → read <code>/root/3rd.txt</code>.</li>
+          </ol>
+          <div class="lsec">🛠️ Tools Used</div>
+          <div class="tools-row"><span class="tool">Gobuster</span><span class="tool">Browser DevTools</span><span class="tool">Command Panel</span><span class="tool">Bash</span><span class="tool">GTFOBins</span></div>
+          <div class="lsec">🖥️ Terminal Output</div>
+          <div class="term">
+            <div class="term-bar"><div class="td" style="background:#ff5f56"></div><div class="td" style="background:#ffbd2e"></div><div class="td" style="background:#27c93f"></div></div>
+            <div class="term-body">
+              <div><span class="g">hannah@kali</span>:~$ gobuster dir -u http://10.10.x.x -w common.txt</div>
+              <div><span class="g">/login.php</span>  (Status: 200)</div>
+              <div><span class="g">/robots.txt</span> (Status: 200) → password: W**b*rry*****</div>
+              <div>&nbsp;</div>
+              <div><span class="w">Command Panel &gt;</span> ls</div>
+              <div>Sup3rS3cretPickl3Ingred.txt  clue.txt  portal.php</div>
+              <div>&nbsp;</div>
+              <div><span class="w">Command Panel &gt;</span> less Sup3rS3cretPickl3Ingred.txt</div>
+              <div><span class="y">mr. meeseek hair</span></div>
+              <div>&nbsp;</div>
+              <div><span class="w">Command Panel &gt;</span> sudo bash</div>
+              <div><span class="r">root@ip-10-10-x-x:~#</span> cat 3rd.txt</div>
+              <div><span class="g">3rd ingredient: fleeb juice ✓</span></div>
+            </div>
+          </div>
+          <div class="lsec">💡 Key Lessons Learned</div>
+          <ul class="lessons">
+            <li>Always check page source and robots.txt — developers often forget to sanitise them.</li>
+            <li>Command filters are rarely complete. When <code>cat</code> is blocked, <code>less</code>, <code>more</code>, <code>tac</code>, or <code>head</code> usually work.</li>
+            <li>Passwordless <code>sudo ALL</code> is effectively root — never grant this to web-facing accounts.</li>
+            <li>Directory enumeration with gobuster/ffuf should always be the first step on a web target.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-hdr" onclick="toggleLab(this.parentElement)">
+          <span class="diff med">Medium</span>
+          <div class="ltitle">Simple CTF — TryHackMe</div>
+          <span class="lcat">SQLi · Privilege Escalation</span>
+          <span class="lchev">+</span>
+        </div>
+        <div class="lab-body">
+          <div class="lsec">📋 Problem Statement</div>
+          <div class="prob-box">A box running a CMS with a known SQL injection vulnerability. Goal: exploit the CMS, crack extracted credentials, gain SSH access, and escalate to root capturing two flags.</div>
+          <div class="lsec">🧭 Approach</div>
+          <ol class="steps">
+            <li>Nmap scan revealed ports 21 (FTP — anonymous login), 22 (SSH), 80 (HTTP). FTP note hints at weak password.</li>
+            <li>Identified CMS Made Simple. <code>searchsploit</code> found CVE-2019-9053 (unauthenticated SQLi).</li>
+            <li>Python exploit extracted admin username, password hash, and salt.</li>
+            <li>Hashcat with <code>rockyou.txt</code>, mode <code>-m 20</code> (salted MD5) — cracked in under 5 minutes.</li>
+            <li>SSH as user. <code>sudo -l</code> shows <code>/usr/bin/vim</code> as root. GTFOBins vim exploit → root shell → both flags.</li>
+          </ol>
+          <div class="lsec">🛠️ Tools Used</div>
+          <div class="tools-row"><span class="tool">Nmap</span><span class="tool">searchsploit</span><span class="tool">Python exploit</span><span class="tool">Hashcat</span><span class="tool">SSH</span><span class="tool">GTFOBins</span></div>
+          <div class="lsec">🖥️ Terminal Output</div>
+          <div class="term">
+            <div class="term-bar"><div class="td" style="background:#ff5f56"></div><div class="td" style="background:#ffbd2e"></div><div class="td" style="background:#27c93f"></div></div>
+            <div class="term-body">
+              <div><span class="g">$</span> python exploit.py -u http://10.10.x.x/cms/ --crack -w rockyou.txt</div>
+              <div><span class="y">[+]</span> Username: mitch | Salt: 1dac0d92e9fa6bb2</div>
+              <div><span class="g">[+]</span> Password cracked: s*****t</div>
+              <div>&nbsp;</div>
+              <div><span class="g">$</span> ssh mitch@10.10.x.x</div>
+              <div><span class="w">$</span> sudo -l → (root) NOPASSWD: /usr/bin/vim</div>
+              <div><span class="g">$</span> sudo vim -c ':!/bin/bash'</div>
+              <div><span class="r">root@Machine:~#</span> cat root.txt</div>
+              <div><span class="g">W3ll d0n3. You are a master! ✓</span></div>
+            </div>
+          </div>
+          <div class="lsec">💡 Key Lessons Learned</div>
+          <ul class="lessons">
+            <li>FTP anonymous login is still common — always test it during enumeration.</li>
+            <li>Outdated CMS versions are easy exploitation targets — patch management is critical.</li>
+            <li>Always identify hash type with <code>hashid</code> before cracking — wrong mode wastes hours.</li>
+            <li>Editors (vim, nano, less) via sudo are trivial root shells — never include them in sudoers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-hdr" onclick="toggleLab(this.parentElement)">
+          <span class="diff hard">Hard</span>
+          <div class="ltitle">PicoCTF — SQLi, Auth Bypass & File Upload</div>
+          <span class="lcat">Web Security · SQLi · RCE</span>
+          <span class="lchev">+</span>
+        </div>
+        <div class="lab-body">
+          <div class="lsec">📋 Problem Statement</div>
+          <div class="prob-box">PicoCTF web challenges testing SQL injection, authentication bypass, and cookie tampering. Goal: bypass login, extract flag data, manipulate session cookies for privilege escalation, and achieve RCE via a flawed file upload.</div>
+          <div class="lsec">🧭 Approach</div>
+          <ol class="steps">
+            <li>Intercepted login in Burp Suite. Payload <code>' OR '1'='1' --</code> bypassed authentication instantly.</li>
+            <li>Ran <code>sqlmap</code> — found <code>users</code> table with a base64-encoded flag column. Dumped and decoded the flag.</li>
+            <li>For the cookie challenge: decoded base64 session cookie in DevTools, changed <code>role:user</code> to <code>role:admin</code>, re-encoded — gained admin access.</li>
+            <li>Admin panel had a file upload filtering only by extension — renamed PHP webshell to <code>.jpg</code>, uploaded, accessed directly → RCE → final flag.</li>
+          </ol>
+          <div class="lsec">🛠️ Tools Used</div>
+          <div class="tools-row"><span class="tool">Burp Suite</span><span class="tool">sqlmap</span><span class="tool">DevTools</span><span class="tool">CyberChef</span><span class="tool">PHP Webshell</span><span class="tool">curl</span></div>
+          <div class="lsec">🖥️ Terminal Output</div>
+          <div class="term">
+            <div class="term-bar"><div class="td" style="background:#ff5f56"></div><div class="td" style="background:#ffbd2e"></div><div class="td" style="background:#27c93f"></div></div>
+            <div class="term-body">
+              <div><span class="g">$</span> sqlmap -u "http://target/login.php" --data="user=a&amp;pass=b" --dbs</div>
+              <div><span class="y">[*]</span> databases: pico_db, information_schema</div>
+              <div><span class="g">$</span> sqlmap -D pico_db -T users --dump</div>
+              <div>| username | flag_col              |</div>
+              <div>| admin    | <span class="b">cGljb0NURns...</span>     |</div>
+              <div>&nbsp;</div>
+              <div><span class="g">$</span> echo "cGljb0NURns..." | base64 -d</div>
+              <div><span class="g">picoCTF{sql_1nj3cti0n_m4st3r_2024} ✓</span></div>
+            </div>
+          </div>
+          <div class="lsec">💡 Key Lessons Learned</div>
+          <ul class="lessons">
+            <li>Basic SQLi still works on unparameterised queries — prepared statements are non-negotiable.</li>
+            <li>Client-side role cookies are trivially exploitable — validate server-side and sign with HMAC.</li>
+            <li>Extension-only file upload filters are bypassable — validate MIME type server-side.</li>
+            <li>These bugs reinforced why I implement secure coding patterns by default in every project I build.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pfoot"><p>Hannah Wanja· <span>Kirinyaga University</span> · 2026</p></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="page-contact">
+    <div style="max-width:1060px;margin:0 auto">
+      <div class="breadcrumb"><span>hannah@portfolio</span> ~$ ./contact.sh</div>
+      <p class="eyebrow">04 — let's connect</p>
+      <h2 class="page-title">Get In <em>Touch</em></h2>
+      <div class="contact-grid">
+        <div>
+          <p class="cblurb">
+            I'm always excited to connect with fellow developers, security researchers, and CTF players. Whether you're a <strong>recruiter</strong> looking for a driven software engineering intern, a <strong>peer</strong> who wants to team up for a CTF, or just someone who loves talking penetration testing — reach out!
+          </p>
+          <div class="clinks">
+            <a href="https://Waiyee5" class="clink" target="_blank">
+              <div class="cico ic-gh"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
+              <div><div class="clbl">GitHub</div><div class="cval">github.com/waiyee5</div></div>
+              <span class="carr">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/hannah-waiyego-1052b03a9?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="clink" target="_blank">
+              <div class="cico ic-li"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0077b5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+              <div><div class="clbl">LinkedIn</div><div class="cval">https://www.linkedin.com/in/hannah-waiyego-1052b03a9?utm_source=share_via&utm_content=profile&utm_medium=member_android</div></div>
+              <span class="carr">→</span>
+            </a>
+            <a href="mailto:hannahwaiyego93@gmail.com" class="clink">
+              <div class="cico ic-em">📧</div>
+              <div><div class="clbl">Email</div><div class="cval">hannahwaiyego93@gmail.com</div></div>
+              <span class="carr">→</span>
+            </a>
+            <a href="tel:+254700000000" class="clink">
+              <div class="cico ic-ph">📱</div>
+              <div><div class="clbl">Phone / WhatsApp</div><div class="cval">+254 719374845</div></div>
+              <span class="carr">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="cform reveal">
+          <h3>Send a Message</h3>
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Jane Doe"/></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="jane@company.com"/></div>
+          <div class="fg"><label>Subject</label><input type="text" placeholder="Internship / Collaboration / CTF Team"/></div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell me about your project or opportunity..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSend()">Send Message →</button>
+        </div>
+      </div>
+      <div class="pfoot"><p>Hannah Wanja · <span>Kirinyaga University, Kenya</span> · 2026</p></div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+function goTo(el) {
+  const page = el.dataset.page;
+  if (!page) return;
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0,0);
+  setTimeout(triggerReveals, 60);
+  if (window.innerWidth <= 900) closeSb();
+}
+
+function toggleSb() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('on');
+}
+
+function closeSb() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+function toggleLab(card) { card.classList.toggle('open'); }
+
+document.querySelectorAll('.lab-body').forEach(b => b.addEventListener('click', e => e.stopPropagation()));
+
+function handleSend() { alert('Message sent! Connect this to Formspree.io or EmailJS for real email delivery.'); }
+
+function triggerReveals() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.page.active .reveal:not(.visible)').forEach(el => io.observe(el));
+}
+
+triggerReveals();
+</script>
+</body>
+</html>
